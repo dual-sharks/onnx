@@ -1,0 +1,30 @@
+{
+  "librosa_version": "0.11.0",
+  "sr": 16000,
+  "target_seconds": 30,
+  "stft": {
+    "n_fft": 400,
+    "win_length": 400,
+    "hop_length": 160,
+    "window": "hann(np.hanning, fftbins=True)",
+    "center": true,
+    "pad_mode": "reflect",
+    "power": 2.0
+  },
+  "mel": {
+    "n_mels": 80,
+    "fmin": 0.0,
+    "fmax": 8000.0,
+    "htk": false,
+    "norm": "slaney"
+  },
+  "log10": {
+    "floor": 1e-10
+  },
+  "postprocess": "m = max(m, max(m)-8); out = (m + 4)/4",
+  "output_shape": [
+    1,
+    80,
+    3000
+  ]
+}
